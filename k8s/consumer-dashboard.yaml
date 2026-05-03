@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: consumer-dashboard
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: consumer-dashboard
+  template:
+    metadata:
+      labels:
+        app: consumer-dashboard
+    spec:
+      containers:
+        - name: consumer-dashboard
+          image: stockmarket:latest
+          imagePullPolicy: Never
+          command: ["python", "consumer_dashboard.py"]
+          env:
+            - name: KAFKA_BOOTSTRAP_SERVERS
+              value: "kafka:9092"

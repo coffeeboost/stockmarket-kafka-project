@@ -1,8 +1,10 @@
 import json
+import os
 from kafka import KafkaConsumer
 
 TOPIC = "stock-prices"
 GROUP_ID = "terminal-consumer"
+BOOTSTRAP_SERVERS = os.getenv("KAFKA_BOOTSTRAP_SERVERS", "localhost:9092")
 
 
 def color(value):
@@ -16,7 +18,7 @@ def color(value):
 def make_consumer():
     return KafkaConsumer(
         TOPIC,
-        bootstrap_servers="localhost:9092",
+        bootstrap_servers=BOOTSTRAP_SERVERS,
         value_deserializer=lambda v: json.loads(v.decode("utf-8")),
         group_id=GROUP_ID,
         auto_offset_reset="latest",

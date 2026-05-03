@@ -1,4 +1,5 @@
 import json
+import os
 import time
 import random
 from datetime import datetime
@@ -6,6 +7,7 @@ from kafka import KafkaProducer
 from kafka.errors import NoBrokersAvailable
 
 TOPIC = "stock-prices"
+BOOTSTRAP_SERVERS = os.getenv("KAFKA_BOOTSTRAP_SERVERS", "localhost:9092")
 
 STOCKS = {
     "AAPL":  175.00,
@@ -32,7 +34,7 @@ def connect(retries=10, delay=3):
     for attempt in range(1, retries + 1):
         try:
             producer = KafkaProducer(
-                bootstrap_servers="localhost:9092",
+                bootstrap_servers=BOOTSTRAP_SERVERS,
                 value_serializer=lambda v: json.dumps(v).encode("utf-8"),
             )
             print("Connected to Kafka.")

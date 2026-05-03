@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: consumer-terminal
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: consumer-terminal
+  template:
+    metadata:
+      labels:
+        app: consumer-terminal
+    spec:
+      containers:
+        - name: consumer-terminal
+          image: stockmarket:latest
+          imagePullPolicy: Never
+          command: ["python", "consumer_terminal.py"]
+          env:
+            - name: KAFKA_BOOTSTRAP_SERVERS
+              value: "kafka:9092"

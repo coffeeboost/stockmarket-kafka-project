@@ -1,4 +1,5 @@
 import json
+import os
 from kafka import KafkaConsumer
 from rich.live import Live
 from rich.table import Table
@@ -8,6 +9,7 @@ from rich import box
 
 TOPIC = "stock-prices"
 GROUP_ID = "dashboard-consumer"
+BOOTSTRAP_SERVERS = os.getenv("KAFKA_BOOTSTRAP_SERVERS", "localhost:9092")
 
 console = Console()
 stocks: dict[str, dict] = {}
@@ -58,7 +60,7 @@ def build_table() -> Table:
 def make_consumer():
     return KafkaConsumer(
         TOPIC,
-        bootstrap_servers="localhost:9092",
+        bootstrap_servers=BOOTSTRAP_SERVERS,
         value_deserializer=lambda v: json.loads(v.decode("utf-8")),
         group_id=GROUP_ID,
         auto_offset_reset="latest",
